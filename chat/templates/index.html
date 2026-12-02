@@ -1,23 +1,144 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <title>Chatbot de Carros</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101820">
+    <title>AutoMatch</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
 <body>
+    <div class="app-shell" id="app-shell">
+        <aside class="sidebar" id="sidebar" aria-label="Categorias de veículos">
+            <div class="brand" aria-label="AutoMatch">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span class="brand-name">AutoMatch</span>
+            </div>
+            <p class="sidebar-caption">ASSISTENTE AUTOMOTIVO</p>
 
-    <div class="container">
-        <h2>Chatbot Recomendação de Carros</h2>
+            <div class="sidebar-section">
+                <h2>Explore por categoria</h2>
+                <nav class="category-list" aria-label="Escolha uma categoria">
+                    <button class="category-button" type="button" data-message="Me recomende um SUV">
+                        <span class="category-icon" aria-hidden="true">S</span>
+                        <span>SUVs</span>
+                    </button>
+                    <button class="category-button" type="button" data-message="Quero um sedan">
+                        <span class="category-icon" aria-hidden="true">D</span>
+                        <span>Sedans</span>
+                    </button>
+                    <button class="category-button" type="button" data-message="Quero um hatch">
+                        <span class="category-icon" aria-hidden="true">H</span>
+                        <span>Hatches</span>
+                    </button>
+                    <button class="category-button" type="button" data-message="Quero um carro econômico">
+                        <span class="category-icon" aria-hidden="true">E</span>
+                        <span>Econômicos</span>
+                    </button>
+                    <button class="category-button" type="button" data-message="Quero um carro potente">
+                        <span class="category-icon" aria-hidden="true">P</span>
+                        <span>Potentes</span>
+                    </button>
+                    <button class="category-button" type="button" data-message="Quero um carro completo">
+                        <span class="category-icon" aria-hidden="true">C</span>
+                        <span>Completos</span>
+                    </button>
+                    <button class="category-button" type="button" data-message="Quais carros elétricos você recomenda?">
+                        <span class="category-icon" aria-hidden="true">+</span>
+                        <span>Elétricos</span>
+                    </button>
+                </nav>
+            </div>
 
-        <div id="chat" class="chat-box"></div>
+            <p class="sidebar-note">Recomendações informativas. Confirme os dados antes de comprar.</p>
+        </aside>
 
-        <div class="input-area">
-            <input type="text" id="input" placeholder="Digite algo...">
-            <button onclick="enviar()">Enviar</button>
-        </div>
+        <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Fechar menu"></button>
+
+        <section class="workspace" aria-label="Conversa com o assistente">
+            <header class="topbar">
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir categorias" aria-controls="sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <div class="topbar-title">
+                    <span class="topbar-mark" aria-hidden="true">A</span>
+                    <div>
+                        <strong>Assistente automotivo</strong>
+                        <span>Encontre opções para o seu perfil</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="conversation" id="conversation" aria-label="Conversa">
+                    <div class="conversation-inner">
+                        <section class="welcome-state" id="welcome-state" aria-labelledby="welcome-title">
+                            <div class="hero">
+                                <div class="hero-copy">
+                                    <p class="eyebrow">ENCONTRE SEU PRÓXIMO CARRO</p>
+                                    <h1 id="welcome-title">Qual é o seu próximo carro?</h1>
+                                    <p class="hero-description">Conte o que você procura e descubra opções que combinam com o seu estilo de vida.</p>
+                                </div>
+                                <svg class="hero-car" viewBox="0 0 500 130" fill="none" aria-hidden="true">
+                                    <path d="M20 94 40 70l85-15 60-35h130l60 40 80 14 25 20v11H20V94Z"></path>
+                                    <path d="m145 55 50-25h112l43 25"></path>
+                                    <circle cx="115" cy="105" r="23"></circle>
+                                    <circle cx="390" cy="105" r="23"></circle>
+                                </svg>
+                            </div>
+
+                            <div class="suggestions-heading">
+                                <div>
+                                    <h2>Comece por aqui</h2>
+                                    <p>Escolha uma sugestão ou escreva sua própria pergunta.</p>
+                                </div>
+                            </div>
+                            <div class="suggestion-grid" aria-label="Sugestões de perguntas">
+                                <button class="suggestion-card" type="button" data-message="Quero um carro econômico">
+                                    <span class="suggestion-index">01 / ECONOMIA</span>
+                                    <span class="suggestion-text">Quero um carro econômico</span>
+                                    <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                                </button>
+                                <button class="suggestion-card" type="button" data-message="Me recomende um SUV">
+                                    <span class="suggestion-index">02 / SUVs</span>
+                                    <span class="suggestion-text">Me recomende um SUV</span>
+                                    <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                                </button>
+                                <button class="suggestion-card" type="button" data-message="Quais carros elétricos você recomenda?">
+                                    <span class="suggestion-index">03 / ELÉTRICOS</span>
+                                    <span class="suggestion-text">Quais carros elétricos você recomenda?</span>
+                                    <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                                </button>
+                                <button class="suggestion-card" type="button" data-message="Quero um carro barato">
+                                    <span class="suggestion-index">04 / CUSTO-BENEFÍCIO</span>
+                                    <span class="suggestion-text">Quero um carro barato</span>
+                                    <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                                </button>
+                            </div>
+                        </section>
+
+                        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Histórico da conversa" hidden></div>
+                    </div>
+                </div>
+
+                <div class="composer-area">
+                    <form class="composer" id="chat-form">
+                        <label class="sr-only" for="input">Sua mensagem</label>
+                        <input id="input" name="mensagem" type="text" placeholder="Que tipo de carro você procura?" autocomplete="off">
+                        <button class="send-button" id="send-button" type="submit">
+                            <span>Enviar</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </button>
+                    </form>
+                    <footer class="disclaimer">As recomendações são informativas. Confirme os dados do veículo antes de comprar.</footer>
+                </div>
+            </main>
+        </section>
     </div>
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 </body>
 </html>
